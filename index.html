@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>NOVA IPTV | Streaming</title>
+
+<style>
+:root{
+ --bg:#080b12;
+ --surface:#111724;
+ --surface2:#171f2e;
+ --blue:#398cff;
+ --blue2:#1765d1;
+ --text:#f4f7ff;
+ --muted:#929eb2;
+ --border:#202b3d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ height:72px;padding:0 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#0b101a;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:8px}
+nav button{
+ background:transparent;border:0;color:var(--muted);
+ padding:12px;font-size:13px;border-radius:7px;
+}
+nav button.active,nav button:hover{
+ color:white;background:#19283f;
+}
+main{max-width:1250px;margin:auto;padding:28px 5% 60px}
+.hero{
+ min-height:330px;border-radius:17px;padding:35px;
+ display:flex;flex-direction:column;justify-content:center;
+ background:
+ radial-gradient(ellipse at 85% 25%,#1c4780 0%,transparent 45%),
+ linear-gradient(115deg,#121b2b,#090e19);
+ border:1px solid #253957;
+}
+.eyebrow{
+ color:#65aaff;font-size:12px;
+ letter-spacing:3px;font-weight:bold;
+}
+h1{font-size:clamp(34px,6vw,60px);margin:15px 0}
+.hero p{max-width:480px;color:#aab7cb;line-height:1.7}
+.primary{
+ border:0;background:var(--blue);color:white;
+ padding:13px 22px;border-radius:8px;
+ font-weight:bold;width:max-content;
+}
+.primary:hover{background:var(--blue2)}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin:35px 0 18px;
+}
+.section-head h2{font-size:21px}
+.search{
+ width:100%;max-width:260px;padding:12px 14px;
+ background:var(--surface);color:white;
+ border:1px solid var(--border);border-radius:8px;
+ outline:none;
+}
+.search:focus{border-color:var(--blue)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.tab{
+ padding:9px 17px;border-radius:25px;
+ background:var(--surface);color:var(--muted);
+ border:1px solid var(--border);
+}
+.tab.active{background:#183a67;color:#fff;border-color:#347fd5}
+.grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:12px;overflow:hidden;cursor:pointer;
+ transition:transform .2s,border-color .2s;
+}
+.card:hover,.card:focus{
+ transform:translateY(-4px);
+ border-color:var(--blue);outline:none;
+}
+.poster{
+ aspect-ratio:16/10;display:grid;place-items:center;
+ background:
+ radial-gradient(circle at 50% 40%,#244a7c,#111a2b 70%);
+ color:#80b8ff;font-size:35px;
+}
+.card-info{padding:14px}
+.card-info h3{font-size:15px;margin:0 0 7px}
+.card-info p{font-size:12px;color:var(--muted);margin:0}
+.tag{
+ display:inline-block;color:#7eb7ff;
+ font-size:10px;letter-spacing:1px;margin-bottom:8px;
+}
+.empty{color:var(--muted);padding:25px 0}
+.player{
+ margin-top:30px;background:#101622;
+ padding:18px;border:1px solid var(--border);
+ border-radius:12px;
+}
+.player video{
+ width:100%;max-height:480px;background:#000;
+ border-radius:8px;
+}
+.close{
+ background:#263246;color:white;border:0;
+ border-radius:7px;padding:10px 16px;margin-top:12px;
+}
+.hidden{display:none!important}
+footer{
+ border-top:1px solid var(--border);
+ padding:28px;text-align:center;
+ color:#758196;font-size:12px;
+}
+:focus-visible{
+ outline:3px solid #398cff;outline-offset:4px;
+}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav{gap:0}
+ nav button{padding:10px 7px;font-size:12px}
+}
+@media(max-width:480px){
+ header{padding:0 13px;height:65px}
+ .logo{font-size:18px}
+ nav button{font-size:10px;padding:8px 5px}
+ main{padding:20px 14px 45px}
+ .hero{padding:24px;min-height:270px}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .search{max-width:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">NOVA <span>IPTV</span></div>
+ <nav>
+  <button class="active" data-page="home">Home</button>
+  <button data-page="live">Live TV</button>
+  <button data-page="movies">Movies</button>
+  <button data-page="series">Series</button>
+ </nav>
+</header>
+
+<main>
+
+<section id="hero" class="hero">
+ <div class="eyebrow">WELCOME TO NOVA</div>
+ <h1>Entertainment<br>Reimagined.</h1>
+ <p>Live television, movies and series.
+ Your entertainment world in one place.</p>
+ <button class="primary" id="explore">Explore Library →</button>
+</section>
+
+<div class="section-head">
+ <h2 id="heading">Explore Content</h2>
+ <input id="search" class="search"
+  type="search" placeholder="Search content...">
+</div>
+
+<div class="tabs">
+ <button class="tab active" data-filter="all">All</button>
+ <button class="tab" data-filter="live">Live TV</button>
+ <button class="tab" data-filter="movies">Movies</button>
+ <button class="tab" data-filter="series">Series</button>
+</div>
+
+<section class="grid" id="catalog"></section>
+
+<section id="playerBox" class="player hidden">
+ <h3 id="playerTitle">Now Playing</h3>
+ <video id="video" controls playsinline></video>
+ <p id="playerMessage" style="color:#929eb2">
+  Select a licensed video source to play.
+ </p>
+ <button class="close" id="closePlayer">Close Player</button>
+</section>
+
+</main>
+
+<footer>
+ NOVA IPTV © 2026 — All rights reserved.
+</footer>
+
+<script>
+const items=[
+ {id:1,title:"Demo Live Channel",type:"live",
+  description:"Authorized live stream"},
+ {id:2,title:"Public Domain Cinema",type:"movies",
+  description:"Public domain film collection"},
+ {id:3,title:"Independent Series",type:"series",
+  description:"Licensed independent content"},
+ {id:4,title:"Open TV Demo",type:"live",
+  description:"Authorized demonstration stream"},
+ {id:5,title:"Classic Cinema",type:"movies",
+  description:"Public domain collection"},
+ {id:6,title:"Documentary Series",type:"series",
+  description:"Independent documentary"}
+];
+
+let filter="all";
+
+const catalog=document.getElementById("catalog");
+const search=document.getElementById("search");
+const hero=document.getElementById("hero");
+
+function render(){
+ const query=search.value.trim().toLowerCase();
+
+ const results=items.filter(item=>{
+  const matchType=filter==="all"||item.type===filter;
+  const matchSearch=item.title.toLowerCase().includes(query);
+  return matchType&&matchSearch;
+ });
+
+ catalog.innerHTML="";
+
+ if(!results.length){
+  catalog.innerHTML='<p class="empty">No content found.</p>';
+  return;
+ }
+
+ results.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.tabIndex=0;
+
+  const poster=document.createElement("div");
+  poster.className="poster";
+  poster.textContent="▶";
+
+  const info=document.createElement("div");
+  info.className="card-info";
+
+  const tag=document.createElement("div");
+  tag.className="tag";
+  tag.textContent=item.type.toUpperCase();
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const desc=document.createElement("p");
+  desc.textContent=item.description;
+
+  info.append(tag,title,desc);
+  card.append(poster,info);
+
+  card.addEventListener("click",()=>openPlayer(item));
+  card.addEventListener("keydown",event=>{
+   if(event.key==="Enter")openPlayer(item);
+  });
+
+  catalog.appendChild(card);
+ });
+}
+
+function openPlayer(item){
+ const box=document.getElementById("playerBox");
+ document.getElementById("playerTitle").textContent=item.title;
+ box.classList.remove("hidden");
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closePlayer(){
+ const video=document.getElementById("video");
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+ document.getElementById("playerBox").classList.add("hidden");
+}
+
+function setFilter(value){
+ filter=value;
+ document.querySelectorAll(".tab").forEach(button=>{
+  button.classList.toggle("active",button.dataset.filter===value);
+ });
+ document.getElementById("heading").textContent=
+  value==="all"?"Explore Content":value.toUpperCase();
+ render();
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  setFilter(button.dataset.filter);
+ });
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(b=>
+   b.classList.remove("active")
+  );
+  button.classList.add("active");
+
+  const page=button.dataset.page;
+  hero.classList.toggle("hidden",page!=="home");
+  setFilter(page==="home"?"all":page);
+ });
+});
+
+document.getElementById("explore").addEventListener("click",()=>{
+ document.getElementById("catalog").scrollIntoView({
+  behavior:"smooth"
+ });
+});
+
+document.getElementById("closePlayer").addEventListener(
+ "click",closePlayer
+);
+
+search.addEventListener("input",render);
+
+render();
+</script>
+</body>
+</html>
