@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08060d">
+<meta name="description" content="NOVA IPTV — your entertainment universe.">
+<title>NOVA IPTV | Entertainment Universe</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/player.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<header>
+  <div class="logo">NOVA <span>IPTV</span></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="live">Live TV</button>
+    <button data-page="movies">Movies</button>
+    <button data-page="series">Series</button>
+  </nav>
+  <div class="header-actions">
+    <select id="languageSelect" class="icon-btn" aria-label="Choose language">
+      <option value="en">EN</option><option value="fr">FR</option>
+      <option value="es">ES</option><option value="ar">AR</option>
+    </select>
+    <button class="icon-btn" type="button" aria-label="Search" id="focusSearch">⌕</button>
+    <button class="account-btn" type="button" id="accountBtn">Sign in</button>
+  </div>
+</header>
+<main>
+  <section id="hero" class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">YOUR ENTERTAINMENT UNIVERSE</div>
+    <h1 data-i18n-html="heroTitle">One world.<br>Infinite stories.</h1>
+    <p data-i18n="heroText">Discover live television, movies and series in one elegant entertainment destination.</p>
+    <button class="primary" id="explore" data-i18n="explore">Explore Library&nbsp; →</button>
+  </section>
+  <div class="section-head">
+    <h2 id="heading" data-i18n="exploreContent">Explore Content</h2>
+    <input id="search" class="search" type="search" placeholder="Search content..." aria-label="Search content" data-i18n-placeholder="search">
+  </div>
+  <div class="tabs" aria-label="Content filters">
+    <button class="tab active" data-filter="all" data-i18n="all">All</button>
+    <button class="tab" data-filter="live" data-i18n="live">Live TV</button>
+    <button class="tab" data-filter="movies" data-i18n="movies">Movies</button>
+    <button class="tab" data-filter="series" data-i18n="series">Series</button>
+  </div>
+  <section class="grid" id="catalog" aria-live="polite"></section>
+  <section id="playerBox" class="player hidden">
+    <h3 id="playerTitle" data-i18n="nowPlaying">Now Playing</h3>
+    <video id="video" controls playsinline></video>
+    <p id="playerMessage" style="color:#a69bb5" data-i18n="noSource">No video source has been connected yet. Only authorized media sources should be added here.</p>
+    <button class="close" id="closePlayer" data-i18n="closePlayer">Close Player</button>
+  </section>
+  <section id="detailsModal" class="details-modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="details-panel">
+      <button class="details-close" id="closeDetails" type="button" aria-label="Close">×</button>
+      <div class="details-art" id="detailArt">NOVA</div>
+      <div class="details-copy">
+        <div class="tag" id="detailType"></div>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-meta" id="detailMeta"></p>
+        <p id="detailDescription"></p>
+        <div class="details-actions">
+          <button class="primary" id="detailPlay" type="button" data-i18n="watchNow">Watch now</button>
+          <button class="close" id="detailSave" type="button" data-i18n="addList">＋ My List</button>
+        </div>
+        <p class="list-status" id="listStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer data-i18n="footer">NOVA IPTV © 2026 — All rights reserved.</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
